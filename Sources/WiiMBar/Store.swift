@@ -96,14 +96,27 @@ final class Store: ObservableObject {
         }
         Task { await scan() }
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
-            Task { @MainActor in await self?.refresh() }
+            Task { @MainActor in await self?.tick() }
+        }
+    }
+
+    /// Polls the speaker. With no speakers yet, scans again every few seconds:
+    /// the first scan often runs while macOS still shows the Local Network prompt,
+    /// so it finds nothing, and Allow must take effect without a restart.
+    private var lastScan = Date.distantPast
+    private func tick() async {
+        if speakers.isEmpty {
+            guard !scanning, Date().timeIntervalSince(lastScan) > 5 else { return }
+            await scan()
+        } else {
+            await refresh()
         }
     }
 
     func scan() async {
         guard !scanning else { return }
         scanning = true
-        defer { scanning = false; scannedOnce = true }
+        defer { scanning = false; scannedOnce = true; lastScan = Date() }
 
         // Known addresses answer in a fraction of a second; show those first.
         let cached = UserDefaults.standard.stringArray(forKey: "hosts") ?? []
