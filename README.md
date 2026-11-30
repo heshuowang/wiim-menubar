@@ -1,12 +1,16 @@
 # WiiMBar
 
 A minimal macOS menu bar controller for WiiM speakers. The menu bar item is the
-controller; the album art is the only window.
+controller; a spinning record is the only window.
 
 - **Menu bar:** shows what's playing, with the volume in the speaker icon.
   Click the track to play or pause. Scroll on it to change the volume.
-- **Album art:** click the speaker icon. Hover the art for a volume slider,
-  the controls, the track, the speaker and a link to the source (Spotify, TIDAL).
+- **Record:** click the speaker icon. The album art spins on a record while
+  music plays and eases to a stop when you pause. The corners show the volume,
+  the source, the speaker and the song. Hold Hyper to see the hotkeys there instead.
+- **Hover the record** for a volume slider, the controls, the full track, the
+  speaker list and a link to the source (Spotify, TIDAL: the app, or the web
+  player if the app isn't installed).
 - **Hotkeys:** work from any app (see below).
 - Finds your speakers by itself. No account, no cloud.
 
@@ -27,10 +31,11 @@ Needs macOS 14 or later. Your Mac must be on the same network as the speakers.
 | --- | --- | --- |
 | Menu bar track | click | Play / pause |
 | Menu bar item | scroll | Volume |
-| Speaker icon | click | Album art |
+| Speaker icon | click | Record |
 | Menu bar item | right-click or ⌥-click | Speakers, hotkeys, Open at login, Quit |
-| Album art | hover | Volume slider, controls, track, speaker, source |
-| Album art | Esc or click outside | Close |
+| Record | hover | Volume slider, controls, track, speaker, source |
+| Record | hold Hyper | Hotkeys in the corners |
+| Record | Esc or click outside | Close |
 
 ### Hotkeys
 
@@ -44,7 +49,7 @@ use ⌃⌥. Raycast can map Caps Lock to Hyper (Settings > Advanced > Hyper Key)
 | Hyper ← → | Previous / next |
 | Hyper M | Mute |
 | Hyper S | Next speaker |
-| Hyper W | Show album art |
+| Hyper W | Show the record |
 
 ### Groups
 

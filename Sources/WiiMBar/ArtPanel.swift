@@ -14,6 +14,7 @@ final class ArtPanel {
     static let side: CGFloat = 280
     private let panel: Panel
     private var outsideMonitor: Any?
+    private let hyper = HyperState()
 
     var window: NSWindow { panel }
     var isShown: Bool { panel.isVisible }
@@ -31,7 +32,17 @@ final class ArtPanel {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.isMovable = false
         panel.onEscape = { [weak self] in self?.close() }
-        panel.contentView = NSHostingView(rootView: ArtView(store: store, close: { [weak self] in self?.close() }))
+        panel.contentView = NSHostingView(
+            rootView: ArtView(store: store, hyper: hyper, close: { [weak self] in self?.close() })
+        )
+
+        // The panel is key while open, so a local monitor sees Hyper being held.
+        let hyper = hyper
+        NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { e in
+            hyper.held = e.modifierFlags.intersection(.deviceIndependentFlagsMask)
+                .isSuperset(of: [.control, .option, .shift, .command])
+            return e
+        }
     }
 
     func show(below button: NSStatusBarButton) {
