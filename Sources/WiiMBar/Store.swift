@@ -89,6 +89,11 @@ final class Store: ObservableObject {
     // MARK: Lifecycle
 
     func start() {
+        // `--no-speakers` skips discovery, to check the state a Mac without speakers sees.
+        if CommandLine.arguments.contains("--no-speakers") {
+            scannedOnce = true
+            return
+        }
         Task { await scan() }
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in await self?.refresh() }

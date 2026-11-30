@@ -1,9 +1,14 @@
 #!/bin/sh
-# Builds build/WiiMBar.app (release, universal, ad-hoc signed) and build/WiiMBar.zip.
+# Builds build/WiiMBar.app (release, ad-hoc signed) and build/WiiMBar.zip.
+# Universal by default; WIIMBAR_ARCHS=native builds for this Mac only (faster).
 set -eu
 cd "$(dirname "$0")"
 
-ARCHS="--arch arm64 --arch x86_64"
+if [ "${WIIMBAR_ARCHS:-universal}" = native ]; then
+  ARCHS=""
+else
+  ARCHS="--arch arm64 --arch x86_64"
+fi
 swift build -c release $ARCHS
 BIN="$(swift build -c release $ARCHS --show-bin-path)/WiiMBar"
 

@@ -16,14 +16,30 @@ controller; a spinning record is the only window.
 
 ## Install
 
-1. Download `WiiMBar.zip` from [Releases](../../releases/latest) and unzip it.
-2. Move `WiiMBar.app` to Applications.
-3. The first time, right-click it and choose **Open**. The app isn't notarised,
-   so macOS asks once. If there's no Open button, go to System Settings >
-   Privacy & Security and click **Open Anyway**.
-4. Allow **Local Network** when macOS asks. WiiMBar needs it to find the speakers.
+Paste this in Terminal. It builds WiiMBar on your Mac, puts it in Applications
+and opens it:
 
-Needs macOS 14 or later. Your Mac must be on the same network as the speakers.
+```bash
+curl -fsSL https://raw.githubusercontent.com/heshuowang/wiim-menubar/main/install.sh | sh
+```
+
+Then click **Allow** when macOS asks about Local Network. WiiMBar needs it to
+find the speakers. Run the same line to update.
+
+Needs macOS 14 or later and Apple's developer tools (`xcode-select --install`;
+the full Xcode isn't needed). Your Mac must be on the same network as the speakers.
+
+**Why build it?** WiiMBar isn't notarised by Apple. macOS blocks Local Network
+for a downloaded app that isn't notarised, without asking, so the zip in
+Releases finds no speakers. A build made on your own Mac doesn't have that problem.
+
+### Troubleshooting
+
+- **Plain box icon, no speakers:** check System Settings > Privacy & Security >
+  Local Network and turn WiiMBar on. If it isn't listed, install with the line
+  above instead of the zip.
+- **Still nothing:** your Mac must be on the same Wi-Fi as the speakers. Guest
+  Wi-Fi often blocks speaker discovery.
 
 ## Use
 
